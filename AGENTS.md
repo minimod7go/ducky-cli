@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-`@ducky7go/ducky-cli`（命令名 `ducky`）是一个 TypeScript/Node.js 命令行工具，用于把《Escape from Duckov》的游戏模组打包为 `.nupkg` 并发布到 NuGet 服务器，或发布到 Steam 创意工坊。打包格式遵循 `ducky7go/dukcy-package-spec`；GitHub Action `ducky7go/action-ducky-nuget` 在 CI 中通过 `npx -y @ducky7go/ducky-cli` 调用本工具。README 与 `docs/` 为中文。
+`@minimod7go/ducky-cli`（命令名 `ducky`）是一个 TypeScript/Node.js 命令行工具，用于把《Escape from Duckov》的游戏模组打包为 `.nupkg` 并发布到 NuGet 服务器，或发布到 Steam 创意工坊。打包格式遵循 `minimod7go/dukcy-package-spec`；GitHub Action `minimod7go/action-ducky-nuget` 在 CI 中通过 `npx -y @minimod7go/ducky-cli` 调用本工具。README 与 `docs/` 为中文。
 
 ## 目录结构
 
@@ -34,7 +34,7 @@
   - NuGet（`src/utils/config.ts`）：CLI 参数 > 环境变量 > 默认值。`.duckyrc` 不参与 NuGet。
   - Steam：`--app-id` > `STEAM_APP_ID` > `.duckyrc` > 默认 `3167020`；可见性 `--visibility` > `.duckyrc` 的 `steam.visibility` > `public`；标签 `--tags` > `info.ini` 的 `tags` > `.duckyrc` 的 `steam.tags`，高优先级整体替换，不合并。`.duckyrc` 从当前目录向上查找，其次是用户主目录。
 - 版本：`GitVersion.yml`（main 为 ContinuousDelivery，label `dev`）。CI 用 `npm version <version> --no-git-tag-version` 覆盖 `package.json`，因此其中的 `0.0.1` 只是占位。
-- 发布（`publish.yml`）：`v*` 标签发布到 npm 的 `latest`；main 上未打标签的提交发布到 `dev` 标签。`deploy` 作业只在 `ducky7go/ducky-cli` 仓库内运行。
+- 发布（`publish.yml`）：`v*` 标签发布到 npm 的 `latest`；main 上未打标签的提交发布到 `dev` 标签。`deploy` 作业只在 `minimod7go/ducky-cli` 仓库内运行。
 - 提交信息使用 conventional commits（如 `fix(cli): ...`、`docs(steam): ...`）。
 - 行为或规范变更遵循 OpenSpec 工作流程。
 
@@ -48,6 +48,6 @@
 
 ## 相关仓库
 
-- `ducky7go/dukcy-package-spec` - NuGet 模组打包规范（本工具实现它）。
-- `ducky7go/action-ducky-nuget` - 封装本 CLI 的 GitHub Action。
+- `minimod7go/dukcy-package-spec` - NuGet 模组打包规范（本工具实现它）。
+- `minimod7go/action-ducky-nuget` - 封装本 CLI 的 GitHub Action。
 - Steam 发布依赖 npm 包 `@hagicode/steamworks.js`。

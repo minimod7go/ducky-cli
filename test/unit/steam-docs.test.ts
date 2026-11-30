@@ -44,7 +44,7 @@ describe('Steam documentation', () => {
   it('documents the CI constraint, validate and dry-run as CI checks, and the action scope', () => {
     expect(steamDoc).toContain('ducky steam validate');
     expect(steamDoc).toContain('--dry-run');
-    expect(steamDoc).toContain('ducky7go/action-ducky-nuget');
+    expect(steamDoc).toContain('minimod7go/action-ducky-nuget');
     expect(steamDoc).toContain('ducky nuget push');
   });
 

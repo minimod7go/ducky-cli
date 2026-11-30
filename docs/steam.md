@@ -638,7 +638,7 @@ Uploading content [██████████░░░░] 67.3% | 15.2 MB /
   - `ducky steam validate <path>`：只使用本地文件，不加载 Steamworks，不需要 Steam。通过退出码 0，失败退出码 1。
   - `ducky steam push <path> --dry-run`：只做预览，不连接 Steam，不创建或修改作品，不修改文件。
 - **有 Steam 客户端的自托管 runner 可以执行 `push`。** 设置 `CI=true` 不会阻止命令运行；只有在无法连接 Steam 而失败时，错误信息中才会附加上述 CI 提示。
-- **与 `ducky7go/action-ducky-nuget` 的关系：** 该 GitHub Action 只封装 `ducky nuget push`，用于发布 NuGet 包，不发布到 Steam 创意工坊。本次变更不修改该 action。
+- **与 `minimod7go/action-ducky-nuget` 的关系：** 该 GitHub Action 只封装 `ducky nuget push`，用于发布 NuGet 包，不发布到 Steam 创意工坊。本次变更不修改该 action。
 
 ## 额外预览图/视频不支持
 

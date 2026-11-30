@@ -105,9 +105,9 @@ MIT License - 详见 LICENSE 文件
 
 ## 相关项目
 
-- [action-ducky-nuget](https://github.com/ducky7go/action-ducky-nuget) - CI/CD GitHub Action
-- [NuGet 模组打包规范](https://github.com/ducky7go/dukcy-package-spec)
+- [action-ducky-nuget](https://github.com/minimod7go/action-ducky-nuget) - CI/CD GitHub Action
+- [NuGet 模组打包规范](https://github.com/minimod7go/dukcy-package-spec)
 
 ## 支持
 
-- 报告问题：[GitHub Issues](https://github.com/ducky7go/ducky-cli/issues)
+- 报告问题：[GitHub Issues](https://github.com/minimod7go/ducky-cli/issues)

@@ -135,7 +135,7 @@ jobs:
   deploy:
     # Only run on the original repo, not forks
     # Run on tag pushes (release to latest) or main branch pushes without tags (dev releases)
-    if: ${{ github.repository == 'ducky7go/ducky-cli' && needs.check-tag.outputs.should_deploy == 'true' }}
+    if: ${{ github.repository == 'minimod7go/ducky-cli' && needs.check-tag.outputs.should_deploy == 'true' }}
 
     runs-on: ubuntu-latest
     needs: [check, check-tag, build]
