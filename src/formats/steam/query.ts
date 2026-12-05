@@ -6,68 +6,64 @@
  * (no runtime const-enum imports) because the library's enums are ambient in its typings.
  */
 
-import {
-  SteamError,
-  SteamLibraryError,
-  SteamNotRunningError,
-} from '../../utils/errors.js';
-import type { SteamVisibilityName } from '../../utils/config.js';
+import { SteamError, SteamLibraryError, SteamNotRunningError } from '../../utils/errors.js'
+import type { SteamVisibilityName } from '../../utils/config.js'
 
 /** UserListType.Published */
-export const USER_LIST_PUBLISHED = 0;
+export const USER_LIST_PUBLISHED = 0
 /** UGCType.Items */
-export const UGC_TYPE_ITEMS = 0;
+export const UGC_TYPE_ITEMS = 0
 /** UserListOrder.LastUpdatedDesc */
-export const USER_LIST_ORDER_LAST_UPDATED_DESC = 3;
+export const USER_LIST_ORDER_LAST_UPDATED_DESC = 3
 /** Hard cap on result pages for one listing */
-export const MAX_LIST_PAGES = 1000;
+export const MAX_LIST_PAGES = 1000
 /** Items per getItems request when resolving subscriptions */
-export const SUBSCRIBED_BATCH_SIZE = 100;
+export const SUBSCRIBED_BATCH_SIZE = 100
 
 /** Steam visibility numbers in the order public, friends, private, unlisted */
-const VISIBILITY_BY_VALUE: SteamVisibilityName[] = ['public', 'friends', 'private', 'unlisted'];
+const VISIBILITY_BY_VALUE: SteamVisibilityName[] = ['public', 'friends', 'private', 'unlisted']
 
 /** Raw statistics as returned by the library (BigInt counters) */
 export interface RawStatistics {
-  numSubscriptions?: bigint;
-  numFavorites?: bigint;
-  numFollowers?: bigint;
-  numComments?: bigint;
+  numSubscriptions?: bigint
+  numFavorites?: bigint
+  numFollowers?: bigint
+  numComments?: bigint
 }
 
 /** Raw Workshop item as returned by the library */
 export interface RawWorkshopItem {
-  publishedFileId: bigint;
-  title: string;
-  description?: string;
-  owner?: { steamId64?: bigint; accountId?: number };
-  timeCreated: number;
-  timeUpdated: number;
-  visibility: number;
-  tags?: string[];
-  url?: string;
-  numUpvotes?: number;
-  numDownvotes?: number;
-  statistics?: RawStatistics;
+  publishedFileId: bigint
+  title: string
+  description?: string
+  owner?: { steamId64?: bigint; accountId?: number }
+  timeCreated: number
+  timeUpdated: number
+  visibility: number
+  tags?: string[]
+  url?: string
+  numUpvotes?: number
+  numDownvotes?: number
+  statistics?: RawStatistics
 }
 
 /** Raw paginated or batched result */
 export interface RawItemsResult {
-  items: Array<RawWorkshopItem | null | undefined>;
-  totalResults?: number;
+  items: Array<RawWorkshopItem | null | undefined>
+  totalResults?: number
 }
 
 /** Local install information for a subscribed item */
 export interface RawInstallInfo {
-  folder: string;
-  sizeOnDisk: bigint;
-  timestamp: number;
+  folder: string
+  sizeOnDisk: bigint
+  timestamp: number
 }
 
 /** Query options accepted by item lookups */
 export interface ItemQueryConfig {
-  includeLongDescription?: boolean;
-  language?: string;
+  includeLongDescription?: boolean
+  language?: string
 }
 
 /**
@@ -75,72 +71,65 @@ export interface ItemQueryConfig {
  * The real implementation is loaded with loadSteamWorkshopClient(); tests supply fakes.
  */
 export interface SteamWorkshopClient {
-  getUserItems(
-    page: number,
-    accountId: number,
-    listType: number,
-    itemType: number,
-    sortOrder: number,
-    appIds: { creator?: number; consumer?: number },
-  ): Promise<RawItemsResult>;
-  getItem(id: bigint, config?: ItemQueryConfig): Promise<RawWorkshopItem | null | undefined>;
-  getItems(ids: bigint[], config?: ItemQueryConfig): Promise<RawItemsResult>;
-  getSubscribedItems(): bigint[];
-  installInfo(id: bigint): RawInstallInfo | null | undefined;
-  deleteItem(id: bigint): Promise<void>;
-  getAccountId(): number;
-  isConnected(): boolean;
+  getUserItems(page: number, accountId: number, listType: number, itemType: number, sortOrder: number, appIds: { creator?: number; consumer?: number }): Promise<RawItemsResult>
+  getItem(id: bigint, config?: ItemQueryConfig): Promise<RawWorkshopItem | null | undefined>
+  getItems(ids: bigint[], config?: ItemQueryConfig): Promise<RawItemsResult>
+  getSubscribedItems(): bigint[]
+  installInfo(id: bigint): RawInstallInfo | null | undefined
+  deleteItem(id: bigint): Promise<void>
+  getAccountId(): number
+  isConnected(): boolean
 }
 
 /** Item shape produced for commands and JSON output (IDs as strings, ISO timestamps) */
 export interface WorkshopItemSummary {
-  id: string;
-  title: string;
-  visibility: SteamVisibilityName | 'unknown';
-  timeCreated: string | null;
-  timeUpdated: string | null;
-  subscribers: number;
-  favorites: number;
-  followers: number;
-  comments: number;
-  upvotes: number;
-  downvotes: number;
-  tags: string[];
-  url: string;
-  owner: string | null;
-  description: string;
+  id: string
+  title: string
+  visibility: SteamVisibilityName | 'unknown'
+  timeCreated: string | null
+  timeUpdated: string | null
+  subscribers: number
+  favorites: number
+  followers: number
+  comments: number
+  upvotes: number
+  downvotes: number
+  tags: string[]
+  url: string
+  owner: string | null
+  description: string
 }
 
 /** One subscribed item with its install status */
 export interface SubscribedItemSummary {
-  id: string;
-  title: string;
-  installed: boolean;
-  folder?: string;
-  sizeOnDisk?: number;
-  installedAt?: string;
+  id: string
+  title: string
+  installed: boolean
+  folder?: string
+  sizeOnDisk?: number
+  installedAt?: string
 }
 
 function toNumber(value: bigint | number | undefined): number {
-  return value === undefined ? 0 : Number(value);
+  return value === undefined ? 0 : Number(value)
 }
 
 /** Convert Unix seconds to an ISO-8601 string; null when Steam reports no time */
 export function isoFromUnixSeconds(seconds: number): string | null {
   if (!seconds || seconds <= 0) {
-    return null;
+    return null
   }
-  return new Date(seconds * 1000).toISOString();
+  return new Date(seconds * 1000).toISOString()
 }
 
 /** Map a Steam visibility number to its name */
 export function visibilityFromSteam(value: number): SteamVisibilityName | 'unknown' {
-  return VISIBILITY_BY_VALUE[value] ?? 'unknown';
+  return VISIBILITY_BY_VALUE[value] ?? 'unknown'
 }
 
 /** Convert a raw library item into the summary shape */
 export function toWorkshopItemSummary(raw: RawWorkshopItem): WorkshopItemSummary {
-  const id = raw.publishedFileId.toString();
+  const id = raw.publishedFileId.toString()
   return {
     id,
     title: raw.title,
@@ -157,7 +146,7 @@ export function toWorkshopItemSummary(raw: RawWorkshopItem): WorkshopItemSummary
     url: raw.url || `https://steamcommunity.com/sharedfiles/filedetails/?id=${id}`,
     owner: raw.owner?.steamId64 !== undefined ? String(raw.owner.steamId64) : null,
     description: raw.description ?? '',
-  };
+  }
 }
 
 /**
@@ -168,60 +157,49 @@ export function toWorkshopItemSummary(raw: RawWorkshopItem): WorkshopItemSummary
 export async function listPublishedItems(
   client: SteamWorkshopClient,
   appId: number,
-  options: { onPage?: (page: number, entries: number) => void } = {},
+  options: { onPage?: (page: number, entries: number) => void } = {}
 ): Promise<{ items: WorkshopItemSummary[]; pages: number; truncated: boolean }> {
-  const accountId = client.getAccountId();
-  const items: WorkshopItemSummary[] = [];
-  let page = 1;
-  let seen = 0;
-  let truncated = false;
+  const accountId = client.getAccountId()
+  const items: WorkshopItemSummary[] = []
+  let page = 1
+  let seen = 0
+  let truncated = false
 
   for (;;) {
     if (page > MAX_LIST_PAGES) {
-      truncated = true;
-      break;
+      truncated = true
+      break
     }
-    const result = await client.getUserItems(
-      page,
-      accountId,
-      USER_LIST_PUBLISHED,
-      UGC_TYPE_ITEMS,
-      USER_LIST_ORDER_LAST_UPDATED_DESC,
-      { creator: appId, consumer: appId },
-    );
-    const entries = result.items ?? [];
-    options.onPage?.(page, entries.length);
+    const result = await client.getUserItems(page, accountId, USER_LIST_PUBLISHED, UGC_TYPE_ITEMS, USER_LIST_ORDER_LAST_UPDATED_DESC, { creator: appId, consumer: appId })
+    const entries = result.items ?? []
+    options.onPage?.(page, entries.length)
 
     for (const entry of entries) {
       if (entry && entry.publishedFileId !== undefined) {
-        items.push(toWorkshopItemSummary(entry));
+        items.push(toWorkshopItemSummary(entry))
       }
     }
 
-    seen += entries.length;
-    const total = result.totalResults ?? 0;
+    seen += entries.length
+    const total = result.totalResults ?? 0
     if (entries.length === 0 || seen >= total) {
-      break;
+      break
     }
-    page += 1;
+    page += 1
   }
 
-  return { items, pages: page, truncated };
+  return { items, pages: page, truncated }
 }
 
 /**
  * Fetch one Workshop item. Returns null when Steam has no such item.
  */
-export async function getWorkshopItem(
-  client: SteamWorkshopClient,
-  id: bigint,
-  config?: ItemQueryConfig,
-): Promise<WorkshopItemSummary | null> {
-  const raw = await client.getItem(id, config);
+export async function getWorkshopItem(client: SteamWorkshopClient, id: bigint, config?: ItemQueryConfig): Promise<WorkshopItemSummary | null> {
+  const raw = await client.getItem(id, config)
   if (!raw || raw.publishedFileId === undefined) {
-    return null;
+    return null
   }
-  return toWorkshopItemSummary(raw);
+  return toWorkshopItemSummary(raw)
 }
 
 /**
@@ -229,45 +207,45 @@ export async function getWorkshopItem(
  * Titles come from batched getItems calls; install info from installInfo per item.
  */
 export async function listSubscribedItems(client: SteamWorkshopClient): Promise<SubscribedItemSummary[]> {
-  const ids = client.getSubscribedItems();
-  const titles = new Map<string, string>();
+  const ids = client.getSubscribedItems()
+  const titles = new Map<string, string>()
 
   for (let i = 0; i < ids.length; i += SUBSCRIBED_BATCH_SIZE) {
-    const chunk = ids.slice(i, i + SUBSCRIBED_BATCH_SIZE);
-    const result = await client.getItems(chunk);
+    const chunk = ids.slice(i, i + SUBSCRIBED_BATCH_SIZE)
+    const result = await client.getItems(chunk)
     for (const entry of result.items ?? []) {
       if (entry && entry.publishedFileId !== undefined) {
-        titles.set(entry.publishedFileId.toString(), entry.title);
+        titles.set(entry.publishedFileId.toString(), entry.title)
       }
     }
   }
 
   return ids.map((id) => {
-    const key = id.toString();
-    const info = client.installInfo(id);
+    const key = id.toString()
+    const info = client.installInfo(id)
     const summary: SubscribedItemSummary = {
       id: key,
       title: titles.get(key) ?? '(title unavailable)',
       installed: Boolean(info),
-    };
-    if (info) {
-      summary.folder = info.folder;
-      summary.sizeOnDisk = Number(info.sizeOnDisk);
-      summary.installedAt = isoFromUnixSeconds(info.timestamp) ?? undefined;
     }
-    return summary;
-  });
+    if (info) {
+      summary.folder = info.folder
+      summary.sizeOnDisk = Number(info.sizeOnDisk)
+      summary.installedAt = isoFromUnixSeconds(info.timestamp) ?? undefined
+    }
+    return summary
+  })
 }
 
 /**
  * Matches the readable reasons the native layer uses when Steam's result is unrecognised or
  * the completion was lost. Such a result says nothing about whether the item was deleted.
  */
-const UNKNOWN_OUTCOME_PATTERN = /unknown (steam )?result|outcome is unknown|completion was not received/i;
+const UNKNOWN_OUTCOME_PATTERN = /unknown (steam )?result|outcome is unknown|completion was not received/i
 
 /** True when a native error reason means the deletion outcome is unknown rather than rejected */
 export function isUnknownOutcomeReason(reason: string): boolean {
-  return UNKNOWN_OUTCOME_PATTERN.test(reason);
+  return UNKNOWN_OUTCOME_PATTERN.test(reason)
 }
 
 /** Error for a deletion Steam rejected with a stated reason */
@@ -276,18 +254,15 @@ export function rejectionError(id: bigint, reason: string): SteamError {
     'Check that the item ID is correct',
     'Check that the item belongs to the signed-in Steam account',
     'Check that the App ID is correct (--app-id, STEAM_APP_ID or .duckyrc)',
-  ]);
+  ])
 }
 
 /** Error for a deletion whose result Steam did not give a usable answer for; the item must be checked */
 export function unknownOutcomeError(id: bigint, reason: string): SteamError {
-  return new SteamError(
-    `The result of deleting item ${id} is unknown (${reason}). The item may or may not have been deleted.`,
-    [
-      `Check whether the item still exists: ducky steam info ${id}, or ducky steam list`,
-      'Retry only after confirming the item still exists',
-    ],
-  );
+  return new SteamError(`The result of deleting item ${id} is unknown (${reason}). The item may or may not have been deleted.`, [
+    `Check whether the item still exists: ducky steam info ${id}, or ducky steam list`,
+    'Retry only after confirming the item still exists',
+  ])
 }
 
 /**
@@ -297,15 +272,15 @@ export function unknownOutcomeError(id: bigint, reason: string): SteamError {
  */
 export async function deleteWorkshopItem(client: SteamWorkshopClient, id: bigint): Promise<void> {
   try {
-    await client.deleteItem(id);
+    await client.deleteItem(id)
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    throw isUnknownOutcomeReason(reason) ? unknownOutcomeError(id, reason) : rejectionError(id, reason);
+    const reason = error instanceof Error ? error.message : String(error)
+    throw isUnknownOutcomeReason(reason) ? unknownOutcomeError(id, reason) : rejectionError(id, reason)
   }
 }
 
 /** Whether the item still exists on Steam, as far as one query can tell */
-export type ItemPresence = 'present' | 'absent' | 'unknown';
+export type ItemPresence = 'present' | 'absent' | 'unknown'
 
 /**
  * Check whether a Workshop item exists, for use after a deletion attempt.
@@ -313,13 +288,13 @@ export type ItemPresence = 'present' | 'absent' | 'unknown';
  */
 export async function verifyItemPresence(client: SteamWorkshopClient, id: bigint): Promise<ItemPresence> {
   if (!client.isConnected()) {
-    return 'unknown';
+    return 'unknown'
   }
   try {
-    const raw = await client.getItem(id);
-    return !raw || raw.publishedFileId === undefined ? 'absent' : 'present';
+    const raw = await client.getItem(id)
+    return !raw || raw.publishedFileId === undefined ? 'absent' : 'present'
   } catch {
-    return 'unknown';
+    return 'unknown'
   }
 }
 
@@ -333,26 +308,26 @@ interface SteamApiShape {
       itemType: number,
       sortOrder: number,
       appIds: { creator?: number; consumer?: number },
-      config: ItemQueryConfig | undefined,
-    ): Promise<RawItemsResult>;
-    getItem(id: bigint, config: ItemQueryConfig | undefined): Promise<RawWorkshopItem | null | undefined>;
-    getItems(ids: bigint[], config: ItemQueryConfig | undefined): Promise<RawItemsResult>;
-    getSubscribedItems(): bigint[];
-    installInfo(id: bigint): RawInstallInfo | null | undefined;
-    deleteItem(id: bigint): Promise<void>;
-  };
-  localplayer: { getSteamId(): { accountId: number } };
+      config: ItemQueryConfig | undefined
+    ): Promise<RawItemsResult>
+    getItem(id: bigint, config: ItemQueryConfig | undefined): Promise<RawWorkshopItem | null | undefined>
+    getItems(ids: bigint[], config: ItemQueryConfig | undefined): Promise<RawItemsResult>
+    getSubscribedItems(): bigint[]
+    installInfo(id: bigint): RawInstallInfo | null | undefined
+    deleteItem(id: bigint): Promise<void>
+  }
+  localplayer: { getSteamId(): { accountId: number } }
 }
 
 /** Top-level module shape */
 export interface SteamModule {
-  init(appId?: number): unknown;
-  shutdown?(): void;
-  isConnected?(): boolean;
+  init(appId?: number): unknown
+  shutdown?(): void
+  isConnected?(): boolean
 }
 
 function reasonOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return error instanceof Error ? error.message : String(error)
 }
 
 /**
@@ -361,17 +336,16 @@ function reasonOf(error: unknown): string {
  */
 export async function loadSteamModule(): Promise<SteamModule> {
   try {
-    return (await import('@hagicode/steamworks.js')) as unknown as SteamModule;
+    return (await import('@hagicode/steamworks.js')) as unknown as SteamModule
   } catch (error) {
-    throw new SteamLibraryError(reasonOf(error));
+    throw new SteamLibraryError(reasonOf(error))
   }
 }
 
 function toClient(api: SteamApiShape, connected: () => boolean): SteamWorkshopClient {
-  const ws = api.workshop;
+  const ws = api.workshop
   return {
-    getUserItems: (page, accountId, listType, itemType, sortOrder, appIds) =>
-      ws.getUserItems(page, accountId, listType, itemType, sortOrder, appIds, undefined),
+    getUserItems: (page, accountId, listType, itemType, sortOrder, appIds) => ws.getUserItems(page, accountId, listType, itemType, sortOrder, appIds, undefined),
     getItem: (id, config) => ws.getItem(id, config),
     getItems: (ids, config) => ws.getItems(ids, config),
     getSubscribedItems: () => ws.getSubscribedItems(),
@@ -379,7 +353,7 @@ function toClient(api: SteamApiShape, connected: () => boolean): SteamWorkshopCl
     deleteItem: (id) => ws.deleteItem(id),
     getAccountId: () => api.localplayer.getSteamId().accountId,
     isConnected: connected,
-  };
+  }
 }
 
 /**
@@ -391,37 +365,33 @@ function toClient(api: SteamApiShape, connected: () => boolean): SteamWorkshopCl
  * @throws {SteamLibraryError} When the library cannot be loaded
  * @throws {SteamNotRunningError} When Steam cannot be initialized or is not connected
  */
-export async function withSteamSession<T>(
-  appId: number,
-  fn: (client: SteamWorkshopClient) => Promise<T>,
-  loader: () => Promise<SteamModule> = loadSteamModule,
-): Promise<T> {
-  const mod = await loader();
+export async function withSteamSession<T>(appId: number, fn: (client: SteamWorkshopClient) => Promise<T>, loader: () => Promise<SteamModule> = loadSteamModule): Promise<T> {
+  const mod = await loader()
 
-  let api: SteamApiShape;
+  let api: SteamApiShape
   try {
-    api = mod.init(appId) as SteamApiShape;
+    api = mod.init(appId) as SteamApiShape
   } catch (error) {
     throw new SteamNotRunningError(undefined, [
       'Start the Steam client and log in',
       'Make sure Steam and this terminal run as the same user at the same privilege level',
       `Native error: ${reasonOf(error)}`,
-    ]);
+    ])
   }
   if (!api) {
-    throw new SteamNotRunningError();
+    throw new SteamNotRunningError()
   }
 
-  const connected = () => (mod.isConnected ? mod.isConnected() : true);
+  const connected = () => (mod.isConnected ? mod.isConnected() : true)
   if (!connected()) {
-    throw new SteamNotRunningError();
+    throw new SteamNotRunningError()
   }
 
   try {
-    return await fn(toClient(api, connected));
+    return await fn(toClient(api, connected))
   } finally {
     try {
-      mod.shutdown?.();
+      mod.shutdown?.()
     } catch {
       // Shutdown is best effort; the process exits right after the command
     }

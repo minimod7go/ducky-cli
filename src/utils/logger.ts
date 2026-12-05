@@ -1,5 +1,5 @@
-import chalk from 'chalk';
-import { DuckyError } from './errors.js';
+import chalk from 'chalk'
+import { DuckyError } from './errors.js'
 
 /**
  * Log level enum
@@ -16,24 +16,24 @@ export enum LogLevel {
  * Logger configuration
  */
 export interface LoggerConfig {
-  verbose?: boolean;
-  quiet?: boolean;
+  verbose?: boolean
+  quiet?: boolean
   /** Send every non-error message to stderr so stdout stays free for machine output */
-  stderr?: boolean;
+  stderr?: boolean
 }
 
 /**
  * Logger class for formatted console output
  */
 export class Logger {
-  protected level: LogLevel;
-  private quiet: boolean;
-  private stderr: boolean;
+  protected level: LogLevel
+  private quiet: boolean
+  private stderr: boolean
 
   constructor(config: LoggerConfig = {}) {
-    this.level = config.verbose ? LogLevel.DEBUG : LogLevel.INFO;
-    this.quiet = config.quiet ?? false;
-    this.stderr = config.stderr ?? false;
+    this.level = config.verbose ? LogLevel.DEBUG : LogLevel.INFO
+    this.quiet = config.quiet ?? false
+    this.stderr = config.stderr ?? false
   }
 
   /**
@@ -41,9 +41,9 @@ export class Logger {
    */
   private out(line: string): void {
     if (this.stderr) {
-      console.error(line);
+      console.error(line)
     } else {
-      console.log(line);
+      console.log(line)
     }
   }
 
@@ -51,7 +51,7 @@ export class Logger {
    * Set the log level
    */
   setLevel(level: LogLevel): void {
-    this.level = level;
+    this.level = level
   }
 
   /**
@@ -59,7 +59,7 @@ export class Logger {
    */
   debug(message: string): void {
     if (this.level <= LogLevel.DEBUG && !this.quiet) {
-      this.out(chalk.gray(`[DEBUG] ${message}`));
+      this.out(chalk.gray(`[DEBUG] ${message}`))
     }
   }
 
@@ -68,7 +68,7 @@ export class Logger {
    */
   info(message: string): void {
     if (this.level <= LogLevel.INFO && !this.quiet) {
-      this.out(chalk.blue(`ℹ ${message}`));
+      this.out(chalk.blue(`ℹ ${message}`))
     }
   }
 
@@ -77,7 +77,7 @@ export class Logger {
    */
   success(message: string): void {
     if (this.level <= LogLevel.SUCCESS && !this.quiet) {
-      this.out(chalk.green(`✔ ${message}`));
+      this.out(chalk.green(`✔ ${message}`))
     }
   }
 
@@ -86,7 +86,7 @@ export class Logger {
    */
   warn(message: string): void {
     if (this.level <= LogLevel.WARNING && !this.quiet) {
-      console.warn(chalk.yellow(`⚠ ${message}`));
+      console.warn(chalk.yellow(`⚠ ${message}`))
     }
   }
 
@@ -95,11 +95,11 @@ export class Logger {
    */
   error(message: string | Error | DuckyError): void {
     if (message instanceof DuckyError) {
-      console.error(message.format());
+      console.error(message.format())
     } else if (message instanceof Error) {
-      console.error(chalk.red(`✖ ${message.message}`));
+      console.error(chalk.red(`✖ ${message.message}`))
     } else {
-      console.error(chalk.red(`✖ ${message}`));
+      console.error(chalk.red(`✖ ${message}`))
     }
   }
 
@@ -108,7 +108,7 @@ export class Logger {
    */
   blank(): void {
     if (!this.quiet) {
-      this.out('');
+      this.out('')
     }
   }
 
@@ -117,9 +117,9 @@ export class Logger {
    */
   header(title: string): void {
     if (!this.quiet) {
-      this.out('');
-      this.out(chalk.bold.cyan(`╔═ ${title}`));
-      this.out(chalk.bold.cyan('╚' + '═'.repeat(title.length + 2)));
+      this.out('')
+      this.out(chalk.bold.cyan(`╔═ ${title}`))
+      this.out(chalk.bold.cyan('╚' + '═'.repeat(title.length + 2)))
     }
   }
 
@@ -128,18 +128,18 @@ export class Logger {
    * Note: This is a placeholder. For actual spinners, use the 'ora' package
    */
   spinner(text: string): { start: () => void; stop: () => void } {
-    let started = false;
+    let started = false
     return {
       start: () => {
         if (!started && !this.quiet) {
-          started = true;
-          this.out(chalk.cyan(`◐ ${text}`));
+          started = true
+          this.out(chalk.cyan(`◐ ${text}`))
         }
       },
       stop: () => {
-        started = false;
+        started = false
       },
-    };
+    }
   }
 }
 
@@ -147,5 +147,5 @@ export class Logger {
  * Create a logger instance with the given configuration
  */
 export function createLogger(config?: LoggerConfig): Logger {
-  return new Logger(config);
+  return new Logger(config)
 }

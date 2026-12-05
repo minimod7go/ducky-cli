@@ -1,5 +1,5 @@
 // Export format registries
-export * from './nuget/index.js';
+export * from './nuget/index.js'
 
 // Future formats:
 // export * from './zip/index.js';

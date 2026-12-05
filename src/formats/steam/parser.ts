@@ -1,78 +1,72 @@
-import { readTextFile, writeTextFile } from '../../utils/fs.js';
-import { FileSystemError, ValidationError } from '../../utils/errors.js';
-import { ModMetadata } from '../nuget/parser.js';
+import { readTextFile, writeTextFile } from '../../utils/fs.js'
+import { FileSystemError, ValidationError } from '../../utils/errors.js'
+import { ModMetadata } from '../nuget/parser.js'
 
 /**
  * Save publishedFileId to info.ini as a top-level property
  * @param directory - Path to the mod directory
  * @param publishedFileId - The publishedFileId to save
  */
-export async function savePublishedFileId(
-  directory: string,
-  publishedFileId: number
-): Promise<void> {
-  const infoIniPath = `${directory}/info.ini`;
+export async function savePublishedFileId(directory: string, publishedFileId: number): Promise<void> {
+  const infoIniPath = `${directory}/info.ini`
 
   try {
     // Read existing content
-    const content = await readTextFile(infoIniPath);
+    const content = await readTextFile(infoIniPath)
 
     // Check if publishedFileId already exists
-    const lines = content.split('\n');
-    let found = false;
+    const lines = content.split('\n')
+    let found = false
 
     // Update or add publishedFileId
     const updatedLines = lines.map((line) => {
-      const trimmed = line.trim();
+      const trimmed = line.trim()
       // Check if this is the publishedFileId line (outside of any section)
       if (trimmed.startsWith('publishedFileId') && !trimmed.startsWith('[')) {
-        found = true;
-        return `publishedFileId = ${publishedFileId}`;
+        found = true
+        return `publishedFileId = ${publishedFileId}`
       }
-      return line;
-    });
+      return line
+    })
 
     // If not found, add it after the version line (or at the end)
     if (!found) {
-      let insertIndex = -1;
+      let insertIndex = -1
       for (let i = 0; i < updatedLines.length; i++) {
-        const trimmed = updatedLines[i].trim();
+        const trimmed = updatedLines[i].trim()
         if (trimmed.startsWith('version') && !trimmed.startsWith('[')) {
-          insertIndex = i + 1;
-          break;
+          insertIndex = i + 1
+          break
         }
       }
 
       if (insertIndex >= 0) {
-        updatedLines.splice(insertIndex, 0, `publishedFileId = ${publishedFileId}`);
+        updatedLines.splice(insertIndex, 0, `publishedFileId = ${publishedFileId}`)
       } else {
         // Insert before the first section or at the end
-        let firstSectionIndex = -1;
+        let firstSectionIndex = -1
         for (let i = 0; i < updatedLines.length; i++) {
           if (updatedLines[i].trim().startsWith('[')) {
-            firstSectionIndex = i;
-            break;
+            firstSectionIndex = i
+            break
           }
         }
 
         if (firstSectionIndex >= 0) {
-          updatedLines.splice(firstSectionIndex, 0, `publishedFileId = ${publishedFileId}`);
+          updatedLines.splice(firstSectionIndex, 0, `publishedFileId = ${publishedFileId}`)
         } else {
-          updatedLines.push(`publishedFileId = ${publishedFileId}`);
+          updatedLines.push(`publishedFileId = ${publishedFileId}`)
         }
       }
     }
 
     // Write back
-    await writeTextFile(infoIniPath, updatedLines.join('\n'));
+    await writeTextFile(infoIniPath, updatedLines.join('\n'))
   } catch (error) {
     if (error instanceof FileSystemError) {
-      throw new FileSystemError(
-        `Failed to update info.ini: ${error.message}`,
-        ['Ensure info.ini exists and is writable']
-      );
+      throw new FileSystemError(`Failed to update info.ini: ${error.message}`, ['Ensure info.ini exists and is writable'])
     }
-    throw error;
+    throw error
   }
 }
 
@@ -83,12 +77,12 @@ export async function savePublishedFileId(
  */
 export function getPublishedFileId(metadata: ModMetadata): number | undefined {
   if (metadata.publishedFileId) {
-    const id = parseInt(metadata.publishedFileId, 10);
+    const id = parseInt(metadata.publishedFileId, 10)
     if (!isNaN(id)) {
-      return id;
+      return id
     }
   }
-  return undefined;
+  return undefined
 }
 
 /**
@@ -97,7 +91,7 @@ export function getPublishedFileId(metadata: ModMetadata): number | undefined {
  * @returns True if the mod has a publishedFileId
  */
 export function hasPublishedFileId(metadata: ModMetadata): boolean {
-  return getPublishedFileId(metadata) !== undefined;
+  return getPublishedFileId(metadata) !== undefined
 }
 
 /**
@@ -109,19 +103,17 @@ export function hasPublishedFileId(metadata: ModMetadata): boolean {
  * @throws {ValidationError} When the value is not a positive integer
  */
 export async function readPublishedFileId(directory: string): Promise<number | undefined> {
-  const content = await readTextFile(`${directory}/info.ini`);
+  const content = await readTextFile(`${directory}/info.ini`)
   for (const raw of content.split(/\r?\n/)) {
-    const match = raw.trim().match(/^publishedFileId\s*=\s*(.*)$/);
+    const match = raw.trim().match(/^publishedFileId\s*=\s*(.*)$/)
     if (!match) {
-      continue;
+      continue
     }
-    const value = match[1].trim().replace(/^["']|["']$/g, '');
+    const value = match[1].trim().replace(/^["']|["']$/g, '')
     if (!/^\d+$/.test(value) || Number(value) <= 0) {
-      throw new ValidationError(`publishedFileId in ${directory}/info.ini is not a positive integer: "${value}"`, [
-        'Set publishedFileId to the numeric Workshop item ID, or remove the line',
-      ]);
+      throw new ValidationError(`publishedFileId in ${directory}/info.ini is not a positive integer: "${value}"`, ['Set publishedFileId to the numeric Workshop item ID, or remove the line'])
     }
-    return Number(value);
+    return Number(value)
   }
-  return undefined;
+  return undefined
 }

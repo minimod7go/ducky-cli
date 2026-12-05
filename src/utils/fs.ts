@@ -1,18 +1,18 @@
-import { promises as fsPromises, constants, existsSync } from 'fs';
-import { resolve, dirname, basename, relative, join } from 'path';
-import { FileSystemError } from './errors.js';
+import { promises as fsPromises, constants, existsSync } from 'fs'
+import { resolve, dirname, basename, relative, join } from 'path'
+import { FileSystemError } from './errors.js'
 
-const { access, readdir, stat, readFile } = fsPromises;
+const { access, readdir, stat, readFile } = fsPromises
 
 /**
  * Check if a file exists
  */
 export async function fileExists(filePath: string): Promise<boolean> {
   try {
-    await access(filePath, constants.F_OK);
-    return true;
+    await access(filePath, constants.F_OK)
+    return true
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -21,10 +21,10 @@ export async function fileExists(filePath: string): Promise<boolean> {
  */
 export async function directoryExists(dirPath: string): Promise<boolean> {
   try {
-    const stats = await stat(dirPath);
-    return stats.isDirectory();
+    const stats = await stat(dirPath)
+    return stats.isDirectory()
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -32,7 +32,7 @@ export async function directoryExists(dirPath: string): Promise<boolean> {
  * Synchronously check if a file exists (for convenience)
  */
 export function fileExistsSync(filePath: string): boolean {
-  return existsSync(filePath);
+  return existsSync(filePath)
 }
 
 /**
@@ -40,44 +40,38 @@ export function fileExistsSync(filePath: string): boolean {
  * @throws {FileSystemError} If path contains directory traversal patterns
  */
 export function validatePath(basePath: string, targetPath: string): string {
-  const resolved = resolve(basePath, targetPath);
-  const relativePath = relative(basePath, resolved);
+  const resolved = resolve(basePath, targetPath)
+  const relativePath = relative(basePath, resolved)
 
   if (relativePath.startsWith('..')) {
-    throw new FileSystemError(
-      `Invalid path: ${targetPath} is outside the allowed directory`,
-      ['Ensure all paths are within the mod directory'],
-    );
+    throw new FileSystemError(`Invalid path: ${targetPath} is outside the allowed directory`, ['Ensure all paths are within the mod directory'])
   }
 
-  return resolved;
+  return resolved
 }
 
 /**
  * Recursively collect files matching a pattern
  */
-export async function collectFiles(
-  dirPath: string,
-  pattern: RegExp = /.*/,
-): Promise<string[]> {
-  const results: string[] = [];
+export async function collectFiles(dirPath: string, pattern: RegExp = /.*/): Promise<string[]> {
+  const results: string[] = []
 
   async function traverse(currentPath: string) {
-    const entries = await readdir(currentPath, { withFileTypes: true });
+    const entries = await readdir(currentPath, { withFileTypes: true })
 
     for (const entry of entries) {
-      const fullPath = join(currentPath, entry.name);
+      const fullPath = join(currentPath, entry.name)
 
       if (entry.isDirectory()) {
-        await traverse(fullPath);
+        await traverse(fullPath)
       } else if (entry.isFile() && pattern.test(entry.name)) {
-        results.push(fullPath);
+        results.push(fullPath)
       }
     }
   }
 
-  await traverse(dirPath);
-  return results;
+  await traverse(dirPath)
+  return results
 }
 
 /**
@@ -85,12 +79,9 @@ export async function collectFiles(
  */
 export async function readTextFile(filePath: string): Promise<string> {
   try {
-    return await readFile(filePath, 'utf-8');
+    return await readFile(filePath, 'utf-8')
   } catch (error) {
-    throw new FileSystemError(
-      `Failed to read file: ${filePath}`,
-      [`Ensure the file exists and you have permission to read it`],
-    );
+    throw new FileSystemError(`Failed to read file: ${filePath}`, [`Ensure the file exists and you have permission to read it`])
   }
 }
 
@@ -99,12 +90,9 @@ export async function readTextFile(filePath: string): Promise<string> {
  */
 export async function ensureDirectory(dirPath: string): Promise<void> {
   try {
-    await fsPromises.mkdir(dirPath, { recursive: true });
+    await fsPromises.mkdir(dirPath, { recursive: true })
   } catch (error) {
-    throw new FileSystemError(
-      `Failed to create directory: ${dirPath}`,
-      [`Check that you have permission to create directories`],
-    );
+    throw new FileSystemError(`Failed to create directory: ${dirPath}`, [`Check that you have permission to create directories`])
   }
 }
 
@@ -113,13 +101,10 @@ export async function ensureDirectory(dirPath: string): Promise<void> {
  */
 export async function getFileSize(filePath: string): Promise<number> {
   try {
-    const stats = await stat(filePath);
-    return stats.size;
+    const stats = await stat(filePath)
+    return stats.size
   } catch (error) {
-    throw new FileSystemError(
-      `Failed to get file size: ${filePath}`,
-      [`Ensure the file exists`],
-    );
+    throw new FileSystemError(`Failed to get file size: ${filePath}`, [`Ensure the file exists`])
   }
 }
 
@@ -128,10 +113,10 @@ export async function getFileSize(filePath: string): Promise<number> {
  */
 export async function isDirectory(path: string): Promise<boolean> {
   try {
-    const stats = await stat(path);
-    return stats.isDirectory();
+    const stats = await stat(path)
+    return stats.isDirectory()
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -140,10 +125,10 @@ export async function isDirectory(path: string): Promise<boolean> {
  */
 export async function isFile(path: string): Promise<boolean> {
   try {
-    const stats = await stat(path);
-    return stats.isFile();
+    const stats = await stat(path)
+    return stats.isFile()
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -152,12 +137,9 @@ export async function isFile(path: string): Promise<boolean> {
  */
 export async function writeTextFile(filePath: string, content: string): Promise<void> {
   try {
-    await fsPromises.writeFile(filePath, content, 'utf-8');
+    await fsPromises.writeFile(filePath, content, 'utf-8')
   } catch (error) {
-    throw new FileSystemError(
-      `Failed to write file: ${filePath}`,
-      [`Ensure you have permission to write to the file`],
-    );
+    throw new FileSystemError(`Failed to write file: ${filePath}`, [`Ensure you have permission to write to the file`])
   }
 }
 
@@ -165,11 +147,11 @@ export async function writeTextFile(filePath: string, content: string): Promise<
  * Format bytes to human-readable size
  */
 export function formatBytes(bytes: number): string {
-  if (bytes === 0) return '0 B';
+  if (bytes === 0) return '0 B'
 
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const k = 1024;
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const units = ['B', 'KB', 'MB', 'GB', 'TB']
+  const k = 1024
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
 
-  return `${(bytes / Math.pow(k, i)).toFixed(i > 0 ? 2 : 0)} ${units[i]}`;
+  return `${(bytes / Math.pow(k, i)).toFixed(i > 0 ? 2 : 0)} ${units[i]}`
 }
