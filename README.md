@@ -99,6 +99,18 @@ MyMod/
 └── ...其他文件
 ```
 
+## 开发
+
+```bash
+pnpm install       # 安装依赖（CI 使用 --frozen-lockfile）
+pnpm run build     # tsc，输出到 dist/
+pnpm test          # 测试（vp test --run，匹配 test/**/*.test.ts）
+pnpm run lint      # eslint src
+pnpm run format    # vp fmt src（Oxfmt）
+```
+
+构建后用 `bin/ducky` 或 `node dist/cli.js <args>` 运行。CI（`.github/workflows/pr-check.yml`）使用 Node.js 24，只执行 build 与 test。
+
 ## 许可证
 
 MIT License - 详见 LICENSE 文件

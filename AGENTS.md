@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-`@minimod7go/ducky-cli`（命令名 `ducky`）是一个 TypeScript/Node.js 命令行工具，用于把《Escape from Duckov》的游戏模组打包为 `.nupkg` 并发布到 NuGet 服务器，或发布到 Steam 创意工坊。打包格式遵循 `minimod7go/dukcy-package-spec`；GitHub Action `minimod7go/action-ducky-nuget` 在 CI 中通过 `npx -y @minimod7go/ducky-cli` 调用本工具。README 与 `docs/` 为中文。
+`@ducky7go/ducky-cli`（命令名 `ducky`）是一个 TypeScript/Node.js 命令行工具，用于把《Escape from Duckov》的游戏模组打包为 `.nupkg` 并发布到 NuGet 服务器，或发布到 Steam 创意工坊。打包格式遵循 `minimod7go/dukcy-package-spec`；GitHub Action `minimod7go/action-ducky-nuget` 在 CI 中通过 `npx -y @ducky7go/ducky-cli` 调用本工具。README 与 `docs/` 为中文。
 
 ## 目录结构
 
@@ -25,7 +25,7 @@
 - `pnpm run dev` - `vpx src/cli.ts`；`pnpm run lint` - `eslint src`；`pnpm run format` - `vp fmt src`（Oxfmt，替代 Prettier）。`vp check` 同时跑格式、lint 和类型检查。
 - 格式规则在 `vite.config.ts` 的 `fmt`：单引号、无分号、printWidth 200。CI 中的格式检查已被注释掉，lint 也不在 PR 检查里。
 - 运行构建产物：`node dist/cli.js <args>` 或 `bin/ducky`。
-- 环境变量：`.env.example` 提供 `NUGET_API_KEY`、`NUGET_SERVER`；`STEAM_APP_ID` 只在 README 中提到。`.env` 已被 gitignore，绝不要提交或打印其内容。
+- 环境变量：`.env.example` 提供 `NUGET_API_KEY`、`NUGET_SERVER`；`STEAM_APP_ID` 不在 `.env.example` 中，它的说明见 README 与 `docs/steam.md` 的「环境变量」。`.env` 已被 gitignore，绝不要提交或打印其内容。
 
 ## 约定
 
