@@ -22,7 +22,7 @@
 `package.json` 中的脚本：
 - `pnpm run build` - `tsc`，输出到 `dist/`（ESM，`"type": "module"`）。
 - `pnpm test` - `vp test --run`（Vite+，匹配 `test/**/*.test.ts`）；另有 `pnpm run test:watch`、`pnpm run test:coverage`。
-- `pnpm run dev` - `vpx src/cli.ts`；`pnpm run lint` - `eslint src`；`pnpm run format` - `vp fmt src`（Oxfmt，替代 Prettier）。`vp check` 同时跑格式、lint 和类型检查。
+- `pnpm run dev` - `vpx src/cli.ts`；`pnpm run lint` - `vp lint src`；`pnpm run format` - `vp fmt src`（Oxfmt，替代 Prettier）。`vp check` 同时跑格式、lint 和类型检查。
 - 格式规则在 `vite.config.ts` 的 `fmt`：单引号、无分号、printWidth 200。CI 中的格式检查已被注释掉，lint 也不在 PR 检查里。
 - 运行构建产物：`node dist/cli.js <args>` 或 `bin/ducky`。
 - 环境变量：`.env.example` 提供 `NUGET_API_KEY`、`NUGET_SERVER`；`STEAM_APP_ID` 不在 `.env.example` 中，它的说明见 README 与 `docs/steam.md` 的「环境变量」。`.env` 已被 gitignore，绝不要提交或打印其内容。

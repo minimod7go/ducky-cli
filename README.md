@@ -105,7 +105,7 @@ MyMod/
 pnpm install       # 安装依赖（CI 使用 --frozen-lockfile）
 pnpm run build     # tsc，输出到 dist/
 pnpm test          # 测试（vp test --run，匹配 test/**/*.test.ts）
-pnpm run lint      # eslint src
+pnpm run lint      # vp lint src
 pnpm run format    # vp fmt src（Oxfmt）
 ```
 
