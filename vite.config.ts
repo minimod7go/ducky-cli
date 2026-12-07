@@ -83,7 +83,6 @@ export default defineConfig({
       'typescript/ban-ts-comment': 'error',
       'typescript/no-duplicate-enum-values': 'error',
       'typescript/no-empty-object-type': 'error',
-      // Matches eslint.config.js, which sets this rule to 'warn' for this repository.
       'typescript/no-explicit-any': 'warn',
       'typescript/no-extra-non-null-assertion': 'error',
       'typescript/no-misused-new': 'error',
@@ -165,20 +164,6 @@ export default defineConfig({
     tabWidth: 2,
     useTabs: false,
     sortPackageJson: false,
-    ignorePatterns: [
-      '**/*.md',
-      '**/*.mdx',
-      '**/*.json',
-      '**/*.jsonc',
-      '**/*.toml',
-      '**/*.yaml',
-      '**/*.yml',
-      '**/*.html',
-      'pnpm-lock.yaml',
-      'dist/**',
-      'coverage/**',
-      // ESLint config is kept as-is (ESLint stays in this repo).
-      'eslint.config.js',
-    ],
+    ignorePatterns: ['**/*.md', '**/*.mdx', '**/*.json', '**/*.jsonc', '**/*.toml', '**/*.yaml', '**/*.yml', '**/*.html', 'pnpm-lock.yaml', 'dist/**', 'coverage/**'],
   },
 })
