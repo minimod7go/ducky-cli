@@ -1,6 +1,5 @@
 import { fileExists, directoryExists, collectFiles } from '../../utils/fs.js'
 import { join, basename } from 'path'
-import { ValidationError, FileSystemError } from '../../utils/errors.js'
 import { getSteamAppId } from './config.js'
 import { parseInfoIni } from '../nuget/parser.js'
 import type { Logger } from '../../utils/logger.js'
@@ -159,7 +158,7 @@ export class SteamValidator {
           suggestions: [`Ensure at least one DLL is named "${expectedDllName}.dll"`, `Current DLLs: ${dllNames}`],
         }
       }
-    } catch (error) {
+    } catch {
       // If parsing fails, skip DLL validation (error will be reported elsewhere)
       return null
     }
@@ -185,7 +184,7 @@ export class SteamValidator {
           suggestions: ['Add mod files to the directory', 'Include at least info.ini and some content'],
         })
       }
-    } catch (error) {
+    } catch {
       // Already handled by validateDirectoryExists
     }
 

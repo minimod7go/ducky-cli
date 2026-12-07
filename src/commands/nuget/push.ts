@@ -1,8 +1,8 @@
 import { Command } from 'commander'
-import { resolve, join, relative } from 'path'
+import { resolve, relative } from 'path'
 import { fileExists } from '../../utils/fs.js'
 import { createLogger, resolveConfig, getApiKey, getServerUrl, LogLevel } from '../../utils/index.js'
-import { parseInfoIni, generateNuspec, collectFilesForPackage, validateMod, loadDescription, loadReleaseNotes } from '../../formats/nuget/index.js'
+import { parseInfoIni, generateNuspec, validateMod, loadDescription, loadReleaseNotes } from '../../formats/nuget/index.js'
 import { NuGetCliManager } from '../../formats/nuget/client.js'
 import { FileSystemError, ValidationError, ConfigError } from '../../utils/errors.js'
 

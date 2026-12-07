@@ -1,7 +1,7 @@
 import { Command } from 'commander'
 import { resolve, join, basename, relative } from 'path'
 import { writeFile, mkdir } from 'fs/promises'
-import { createLogger, resolveConfig, LogLevel } from '../../utils/index.js'
+import { createLogger, LogLevel } from '../../utils/index.js'
 import { parseInfoIni, generateNuspec, collectFilesForPackage, validateMod, loadDescription, loadReleaseNotes } from '../../formats/nuget/index.js'
 import { NuGetCliManager } from '../../formats/nuget/client.js'
 import { FileSystemError, ValidationError } from '../../utils/errors.js'

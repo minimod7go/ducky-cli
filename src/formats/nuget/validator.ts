@@ -1,4 +1,4 @@
-import { join, basename } from 'path'
+import { basename } from 'path'
 import { collectFiles } from '../../utils/fs.js'
 import type { ModMetadata } from './parser.js'
 import { ValidationError } from '../../utils/errors.js'

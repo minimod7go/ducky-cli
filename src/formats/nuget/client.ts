@@ -1,8 +1,8 @@
 import { spawn, exec } from 'child_process'
 import { join, dirname, resolve } from 'path'
-import { mkdir, writeFile, chmod } from 'fs/promises'
+import { mkdir, chmod } from 'fs/promises'
 import { existsSync } from 'fs'
-import { homedir, platform, tmpdir } from 'os'
+import { homedir, platform } from 'os'
 import { createLogger } from '../../utils/logger.js'
 import { NuGetError } from '../../utils/errors.js'
 

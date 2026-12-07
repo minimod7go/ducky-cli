@@ -28,14 +28,3 @@ declare module '@hagicode/steamworks.js' {
   const steamworks: Steamworks
   export default steamworks
 }
-
-// Type declarations for marked
-declare module 'marked' {
-  export function parse(src: string, options?: any): string
-  export function marked(src: string, options?: any): string
-  const marked: {
-    (src: string, options?: any): string
-    setOptions(options: any): void
-  }
-  export default marked
-}

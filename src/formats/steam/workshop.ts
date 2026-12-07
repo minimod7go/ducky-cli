@@ -212,7 +212,7 @@ export async function initSteamworks(): Promise<void> {
     default?: { init: (appId?: number) => unknown }
   }
   try {
-    // @ts-ignore - steamworks.js is loaded dynamically; its typings do not match the runtime module
+    // @ts-expect-error - steamworks.js is loaded dynamically; its typings do not match the runtime module
     steamworksModule = await import('@hagicode/steamworks.js')
   } catch (error) {
     throw new SteamLibraryError(error instanceof Error ? error.message : String(error))

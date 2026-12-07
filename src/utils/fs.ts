@@ -1,5 +1,5 @@
 import { promises as fsPromises, constants, existsSync } from 'fs'
-import { resolve, dirname, basename, relative, join } from 'path'
+import { resolve, relative, join } from 'path'
 import { FileSystemError } from './errors.js'
 
 const { access, readdir, stat, readFile } = fsPromises
@@ -80,7 +80,7 @@ export async function collectFiles(dirPath: string, pattern: RegExp = /.*/): Pro
 export async function readTextFile(filePath: string): Promise<string> {
   try {
     return await readFile(filePath, 'utf-8')
-  } catch (error) {
+  } catch {
     throw new FileSystemError(`Failed to read file: ${filePath}`, [`Ensure the file exists and you have permission to read it`])
   }
 }
@@ -91,7 +91,7 @@ export async function readTextFile(filePath: string): Promise<string> {
 export async function ensureDirectory(dirPath: string): Promise<void> {
   try {
     await fsPromises.mkdir(dirPath, { recursive: true })
-  } catch (error) {
+  } catch {
     throw new FileSystemError(`Failed to create directory: ${dirPath}`, [`Check that you have permission to create directories`])
   }
 }
@@ -103,7 +103,7 @@ export async function getFileSize(filePath: string): Promise<number> {
   try {
     const stats = await stat(filePath)
     return stats.size
-  } catch (error) {
+  } catch {
     throw new FileSystemError(`Failed to get file size: ${filePath}`, [`Ensure the file exists`])
   }
 }
@@ -138,7 +138,7 @@ export async function isFile(path: string): Promise<boolean> {
 export async function writeTextFile(filePath: string, content: string): Promise<void> {
   try {
     await fsPromises.writeFile(filePath, content, 'utf-8')
-  } catch (error) {
+  } catch {
     throw new FileSystemError(`Failed to write file: ${filePath}`, [`Ensure you have permission to write to the file`])
   }
 }

@@ -35,7 +35,7 @@ export interface CollectedFile {
  * @throws {ValidationError} If mod directory is invalid
  */
 export async function collectFilesForPackage(options: CollectOptions): Promise<CollectedFile[]> {
-  const { modPath, outputPath } = options
+  const { modPath } = options
 
   // Validate mod directory exists
   if (!(await directoryExists(modPath))) {
@@ -54,7 +54,6 @@ export async function collectFilesForPackage(options: CollectOptions): Promise<C
   // Check for preview.png to copy as icon.png
   const previewPath = join(modPath, 'preview.png')
   if (await fileExists(previewPath)) {
-    const iconPath = join(modPath, 'icon.png')
     // The icon will be copied to the package, not renamed in source
     files.push({ source: previewPath, target: 'icon.png' })
   }

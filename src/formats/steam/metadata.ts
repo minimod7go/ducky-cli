@@ -1,4 +1,4 @@
-import { readTextFile, directoryExists, fileExists } from '../../utils/fs.js'
+import { readTextFile, directoryExists } from '../../utils/fs.js'
 import { join } from 'path'
 
 /**
