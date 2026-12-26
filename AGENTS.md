@@ -37,6 +37,7 @@
 - 发布（`publish.yml`）：`v*` 标签发布到 npm 的 `latest`；main 上未打标签的提交发布到 `dev` 标签。`deploy` 作业只在 `minimod7go/ducky-cli` 仓库内运行。
 - 提交信息使用 conventional commits（如 `fix(cli): ...`、`docs(steam): ...`）。
 - 行为或规范变更遵循 OpenSpec 工作流程。
+- 工作流形态为 `local-hub-source`（见 `.hagicode/project.yaml`）：在 `main` 上提交并 `git push origin main`，由 `origin`（本地 Gitea）同步到 GitHub；不要直接推送 GitHub 远端。
 
 ## 注意事项
 
