@@ -19,7 +19,7 @@ npx @ducky7go/ducky-cli --help
 ```bash
 # NuGet 打包和发布
 ducky nuget pack ./mods/MyMod
-ducky nuget push ./mods/MyMod.1.0.0.nupkg
+ducky nuget push ./pkg/MyMod.1.0.0.nupkg   # pack 默认输出到当前目录的 pkg/
 
 # Steam 创意工坊发布
 ducky steam push ./mods/MyMod
